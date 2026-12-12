@@ -50,6 +50,17 @@ function App() {
           <p className="text-xs text-gray-400 mt-2">
             A community-driven platform for tech stories, tutorials, and insights.
           </p>
+          <p className="text-xs text-gray-500 mt-2">
+            Built by{' '}
+            <a
+              href="https://premnanda.vercel.app/"
+              target="_blank"
+              rel="author noopener noreferrer"
+              className="font-medium text-indigo-600 hover:text-indigo-700 hover:underline transition-colors"
+            >
+              Prem Nanda
+            </a>
+          </p>
         </div>
       </footer>
       <Toaster position="bottom-right" reverseOrder={false} />
