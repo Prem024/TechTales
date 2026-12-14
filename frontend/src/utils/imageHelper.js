@@ -30,3 +30,37 @@ export const getImageUrl = (image) => {
   
   return `${baseUrl}/${cleanPath}`;
 };
+
+export const ALLOWED_IMAGE_ACCEPT = ".jpg,.jpeg,.png,.svg,.webp";
+export const ALLOWED_IMAGE_MIME_TYPES = [
+  "image/jpeg",
+  "image/jpg",
+  "image/png",
+  "image/svg+xml",
+  "image/webp",
+];
+const ALLOWED_IMAGE_EXT_REGEX = /\.(jpe?g|png|svg|webp)$/i;
+export const MAX_IMAGE_SIZE_BYTES = 2 * 1024 * 1024;
+
+/**
+ * Validates an uploaded image file for allowed format and max size (2MB).
+ *
+ * @param {File} file
+ * @returns {string|null} Error message if invalid, or null if valid
+ */
+export const validateImageFile = (file) => {
+  if (!file) return "No file selected";
+
+  const isAllowedMime = ALLOWED_IMAGE_MIME_TYPES.includes(file.type);
+  const isAllowedExt = ALLOWED_IMAGE_EXT_REGEX.test(file.name || "");
+
+  if (!(file.type ? isAllowedMime : isAllowedExt)) {
+    return "Only JPG, JPEG, PNG, SVG, and WEBP images are allowed";
+  }
+
+  if (file.size > MAX_IMAGE_SIZE_BYTES) {
+    return "Image size must be less than 2MB";
+  }
+
+  return null;
+};

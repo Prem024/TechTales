@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, useParams } from 'react-router-dom';
 import { fetchBlogById, updateBlog, clearCurrentBlog } from '../redux/slices/blogSlice';
-import { getImageUrl } from '../utils/imageHelper';
+import { getImageUrl, ALLOWED_IMAGE_ACCEPT, validateImageFile } from '../utils/imageHelper';
 import SEOHead from '../components/SEOHead';
 import API from '../services/api';
 import Spinner from '../components/Spinner';
@@ -27,21 +27,16 @@ const EditBlog = () => {
   const imageHandler = () => {
     const input = document.createElement('input');
     input.setAttribute('type', 'file');
-    input.setAttribute('accept', 'image/*');
+    input.setAttribute('accept', ALLOWED_IMAGE_ACCEPT);
     input.click();
 
     input.onchange = async () => {
       const file = input.files[0];
       if (!file) return;
 
-      const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
-      if (!allowedTypes.includes(file.type)) {
-        toast.error('Only JPG, JPEG, and PNG images are allowed');
-        return;
-      }
-
-      if (file.size > 2 * 1024 * 1024) {
-        toast.error('Image size must be less than 2MB');
+      const validationError = validateImageFile(file);
+      if (validationError) {
+        toast.error(validationError);
         return;
       }
 
@@ -112,16 +107,9 @@ const EditBlog = () => {
     const file = e.target.files[0];
     if (!file) return;
 
-    // Validation: formats
-    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
-    if (!allowedTypes.includes(file.type)) {
-      toast.error('Only JPG, JPEG, and PNG images are allowed');
-      return;
-    }
-
-    // Validation: size
-    if (file.size > 2 * 1024 * 1024) {
-      toast.error('Image size must be less than 2MB');
+    const validationError = validateImageFile(file);
+    if (validationError) {
+      toast.error(validationError);
       return;
     }
 
@@ -245,12 +233,12 @@ const EditBlog = () => {
                     type="file"
                     className="hidden"
                     onChange={handleFileChange}
-                    accept=".jpg,.jpeg,.png"
+                    accept={ALLOWED_IMAGE_ACCEPT}
                   />
                 </label>
               )}
               <div className="text-xs text-gray-400">
-                <p>Support JPG, JPEG, PNG</p>
+                <p>Support JPG, JPEG, PNG, SVG, WEBP</p>
                 <p>Recommended ratio 16:9</p>
                 <p>Maximum size: 2MB</p>
               </div>

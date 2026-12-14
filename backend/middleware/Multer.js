@@ -12,16 +12,24 @@ const storage = multer.diskStorage({
     }
 })
 
-const fileFilter = (req, file, cb) => {
-    const allowedtypes = /jpeg|jpg|png/;
-    const ext = allowedtypes.test(path.extname(file.originalname).toLowerCase())
-    const mime = allowedtypes.test(file.mimetype)
+const ALLOWED_IMAGE_EXTENSIONS = new Set([".jpeg", ".jpg", ".png", ".svg", ".webp"]);
+const ALLOWED_IMAGE_MIMETYPES = new Set([
+    "image/jpeg",
+    "image/jpg",
+    "image/png",
+    "image/svg+xml",
+    "image/webp"
+]);
 
-    if (ext && mime){
+const fileFilter = (req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    const isExtAllowed = ALLOWED_IMAGE_EXTENSIONS.has(ext);
+    const isMimeAllowed = ALLOWED_IMAGE_MIMETYPES.has(file.mimetype);
+
+    if (isExtAllowed && isMimeAllowed) {
         cb(null, true);
-    }
-    else{
-        cb(new Error("Only Jpeg, Jpg, and Png are allowed"))
+    } else {
+        cb(new Error("Only JPEG, JPG, PNG, SVG, and WEBP images are allowed"));
     }
 }
 
