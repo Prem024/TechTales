@@ -3,14 +3,14 @@ export const SEO_CONFIG = {
   siteName: 'TechTales',
   siteUrl: 'https://tech-tales-five.vercel.app',
   titleTemplate: '%s — TechTales',
-  defaultTitle: 'TechTales — Discover Tech Stories, Tutorials & Insights',
+  defaultTitle: 'TechTales — Tech Stories & Tutorials by Prem Nanda',
   defaultDescription:
-    'TechTales is a community-driven blog platform where developers and tech enthusiasts share stories, tutorials, and insights on web development, programming, software engineering, and emerging technologies.',
+    'TechTales is a community-driven full-stack blog platform built by Prem Nanda where developers and tech enthusiasts share stories, tutorials, and insights on web development, programming, and software engineering.',
   defaultKeywords:
-    'tech blog, technology articles, programming tutorials, web development, software engineering, coding tips, developer community, TechTales, JavaScript, React, Node.js',
+    'Prem Nanda, TechTales, TechTales Prem Nanda, tech blog, technology articles, programming tutorials, web development, software engineering, coding tips, developer community, JavaScript, React, Node.js',
   defaultOgImage: 'https://tech-tales-five.vercel.app/favicon.svg',
   twitterHandle: '',
-  author: 'TechTales',
+  author: 'Prem Nanda',
 };
 
 /**
