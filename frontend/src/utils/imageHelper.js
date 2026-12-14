@@ -64,3 +64,18 @@ export const validateImageFile = (file) => {
 
   return null;
 };
+
+/**
+ * Normalizes blog HTML content by replacing non-breaking spaces and rewriting
+ * accidental localhost upload URLs to the configured API base URL.
+ *
+ * @param {string} html
+ * @returns {string}
+ */
+export const normalizeContentHtml = (html) => {
+  if (!html) return "";
+  const baseUrl = (import.meta.env?.VITE_API_BASE_URL || "http://localhost:6002").replace(/\/+$/, "");
+  return html
+    .replace(/&nbsp;/g, " ")
+    .replace(/https?:\/\/localhost:\d+\/uploads\//gi, `${baseUrl}/uploads/`);
+};

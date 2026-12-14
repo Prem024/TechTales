@@ -8,7 +8,7 @@ import { SEO_CONFIG, createMetaDescription } from '../utils/seoConstants';
 import API from '../services/api';
 import toast from 'react-hot-toast';
 import { Trash2 } from 'lucide-react';
-import { getImageUrl } from '../utils/imageHelper';
+import { getImageUrl, normalizeContentHtml } from '../utils/imageHelper';
 import 'react-quill-new/dist/quill.snow.css';
 
 const BlogDetails = () => {
@@ -215,7 +215,7 @@ const BlogDetails = () => {
           <div 
             className="prose prose-lg prose-indigo max-w-none text-gray-700 break-words whitespace-normal"
             dangerouslySetInnerHTML={{ 
-              __html: currentBlog.content ? currentBlog.content.replace(/&nbsp;/g, ' ') : '' 
+              __html: normalizeContentHtml(currentBlog.content)
             }}
           />
         </div>

@@ -15,6 +15,7 @@ import adminRouter from "./routes/AdminRoute.js";
 import { getPublicBlogs } from "./controllers/BlogApi.js";
 
 const app = express();
+app.set("trust proxy", 1);
 
 // Ensure uploads folder exists
 if (!fs.existsSync("uploads")) {

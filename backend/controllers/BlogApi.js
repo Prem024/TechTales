@@ -332,7 +332,11 @@ export const uploadInlineImage = async (req, res) => {
             });
         }
 
-        const baseUrl = process.env.BACKEND_URL || `http://localhost:${process.env.PORT || 6002}`;
+        const requestHost = req.get("host");
+        const fallbackBaseUrl = requestHost
+            ? `${req.protocol}://${requestHost}`
+            : `http://localhost:${process.env.PORT || 6002}`;
+        const baseUrl = (process.env.BACKEND_URL || fallbackBaseUrl).replace(/\/+$/, "");
         const cleanPath = req.file.path.replace(/\\/g, "/").replace(/^\//, "");
         const fileUrl = `${baseUrl}/${cleanPath}`;
 
