@@ -56,9 +56,36 @@ app.use("/api/blog", blogRouter);
 app.use("/api/comment", commentRouter);
 app.use("/api/admin", adminRouter);
 app.get("/api/blogs", getPublicBlogs);
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "ok" });
+});
+
+const KEEP_ALIVE_INTERVAL_MS = 14 * 60 * 1000;
+
+const startKeepAlive = () => {
+    if (process.env.KEEP_ALIVE === "false") return;
+
+    const rawUrl = process.env.RENDER_EXTERNAL_URL || process.env.BACKEND_URL;
+    if (!rawUrl || /localhost|127\.0\.0\.1/i.test(rawUrl)) return;
+
+    const healthUrl = `${rawUrl.replace(/\/+$/, "")}/health`;
+    const timer = setInterval(async () => {
+        try {
+            const res = await fetch(healthUrl, { signal: AbortSignal.timeout(10000) });
+            if (!res.ok) {
+                console.warn(`Keep-alive ping returned status ${res.status}`);
+            }
+        } catch (err) {
+            console.warn("Keep-alive ping failed:", err.message);
+        }
+    }, KEEP_ALIVE_INTERVAL_MS);
+
+    timer.unref();
+};
 
 const port = process.env.PORT || 5000;
 
 app.listen(port, () => {
     console.log(`Server is Running on Port: ${port}`);
+    startKeepAlive();
 });
